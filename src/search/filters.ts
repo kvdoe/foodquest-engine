@@ -12,9 +12,10 @@ export function matchesCategory(r: Restaurant, q: SearchQuery): boolean {
 
 export function withinBudget(r: Restaurant, q: SearchQuery): boolean {
   if (q.maxPriceTier === undefined) return true;
-  // Unknown price is coerced to the top tier before comparing.
-  const tier = r.priceTier ?? 4;
-  return tier <= q.maxPriceTier;
+  // Unknown price is not a reason to exclude a venue from a budget search —
+  // a place with no price data should still surface under a budget cap.
+  if (r.priceTier === undefined) return true;
+  return r.priceTier <= q.maxPriceTier;
 }
 
 export function meetsRating(r: Restaurant, q: SearchQuery): boolean {

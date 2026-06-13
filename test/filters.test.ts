@@ -63,6 +63,11 @@ describe("withinBudget", () => {
   it("excludes a venue above the cap", () => {
     expect(withinBudget({ ...base, priceTier: 4 }, { ...query, maxPriceTier: 2 })).toBe(false);
   });
+
+  it("includes venues with unknown price under a budget cap", () => {
+    const { priceTier: _omit, ...noPrice } = base;
+    expect(withinBudget(noPrice as Restaurant, { ...query, maxPriceTier: 2 })).toBe(true);
+  });
 });
 
 describe("meetsRating", () => {

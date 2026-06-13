@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# Secrets — never commit real env files. Only .env.example is tracked.
+.env
+.env.local
+.env.*.local
